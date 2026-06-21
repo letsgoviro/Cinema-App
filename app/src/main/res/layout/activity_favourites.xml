@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    activity_favourites.xml — Layout for the Favourites screen.
+
+    LEARNING NOTES:
+    - ConstraintLayout is used as the root so we can pin the bottom navigation bar
+      to the bottom of the screen and have the RecyclerView fill the remaining space.
+      This is cleaner than nesting ScrollViews or using FrameLayout with margins.
+    - The RecyclerView displays favourite movies in a vertical scrollable list.
+      Each item is defined in item_favourite.xml.
+    - layout_constraintTop_toBottomOf / layout_constraintBottom_toTopOf create a
+      "chain" that stretches the RecyclerView between the title and bottom nav.
+    - "0dp" for width/height in ConstraintLayout means "match constraints" — it tells
+      the view to stretch to fill the space defined by its constraints.
+    - clipToPadding="false" lets items scroll behind the padding area, which looks
+      smoother when scrolling — the content doesn't abruptly clip at the padding edge.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_light">
+
+    <!-- ============================================================
+         TITLE — "MY FAVOURITES" centered at the top of the screen.
+         paddingTop="40dp" accounts for the status bar area.
+    ============================================================ -->
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingTop="40dp"
+        android:paddingBottom="16dp"
+        android:text="MY FAVOURITES"
+        android:textColor="@color/text_dark"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- ============================================================
+         RECYCLER VIEW — Displays the list of favourite movies.
+         Each item shows a movie backdrop card with Remove/Watch Trailer buttons.
+         The layout_constraint properties pin it between the title and bottom nav,
+         and "0dp" height means it fills all available vertical space.
+    ============================================================ -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvFavourites"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:paddingStart="16dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="8dp"
+        app:layout_constraintBottom_toTopOf="@id/bottomNav"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle" />
+
+    <!-- ============================================================
+         EMPTY STATE — Shown when the user has no favourites yet.
+         Visibility is toggled in Java code: VISIBLE when list is empty,
+         GONE when there are favourites.
+    ============================================================ -->
+    <TextView
+        android:id="@+id/tvEmptyState"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="No favourites yet.\nStart adding movies you love!"
+        android:textAlignment="center"
+        android:textColor="@color/text_subtitle"
+        android:textSize="16sp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/bottomNav"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle" />
+
+    <!-- ============================================================
+         BOTTOM NAVIGATION BAR — Same pattern as HomeActivity.
+         Each tab is a simple TextView with equal weight for even spacing.
+         The "FAVORITES" tab is bold + dark to show it's the active screen.
+         In Java code, click listeners navigate to other activities.
+    ============================================================ -->
+    <LinearLayout
+        android:id="@+id/bottomNav"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:background="@color/white"
+        android:elevation="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <!-- HOME tab — not active on this screen (subtitle color, no bold) -->
+        <TextView
+            android:id="@+id/navHome"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/home"
+            android:textColor="@color/text_subtitle"
+            android:textSize="12sp" />
+
+        <!-- SEARCH tab -->
+        <TextView
+            android:id="@+id/navSearch"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/search"
+            android:textColor="@color/text_subtitle"
+            android:textSize="12sp" />
+
+        <!-- FAVORITES tab — active (dark color + bold to indicate current screen) -->
+        <TextView
+            android:id="@+id/navFavourites"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/favorites"
+            android:textColor="@color/text_dark"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <!-- PROFILE tab -->
+        <TextView
+            android:id="@+id/navProfile"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/profile"
+            android:textColor="@color/text_subtitle"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    activity_filter.xml - Filter screen layout.
+
+    LAYOUT ARCHITECTURE (learning notes):
+    ======================================
+    ConstraintLayout (root)
+      |~~ Top bar: Back button + "FILTERS" title
+      |~~ ScrollView (scrollable filter options)
+            |~~ LinearLayout (vertical container)
+                  |~~ "Genres" section header
+                  |~~ GridLayout (2-column grid of genre buttons)
+                  |~~ "Year" section header
+                  |~~ LinearLayout (year range buttons)
+                  |~~ RecyclerView (filtered results grid)
+
+    KEY CONCEPTS:
+    - The Back button uses bg_button_dark for a dark rounded look.
+    - Genre buttons toggle between yellow (selected) and gray (unselected).
+    - Year range buttons work similarly to genre buttons.
+    - We use a ConstraintLayout so the top bar stays fixed while the content
+      below scrolls. The ScrollView is constrained between the top bar and
+      the bottom of the screen.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_light">
+
+    <!-- ==================== TOP BAR ==================== -->
+    <!--
+        The top bar is a horizontal LinearLayout constrained to the top
+        of the screen. It contains the Back button and the centered title.
+        - The Back button is on the left with a dark rounded background.
+        - The title is centered using layout_weight on spacer views.
+    -->
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingTop="40dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!--
+            Back button — takes the user back to SearchActivity.
+            - Uses bg_button_dark for the dark rounded style.
+            - In Java, we call finish() when this is clicked, which closes
+              FilterActivity and returns to the previous screen.
+        -->
+        <TextView
+            android:id="@+id/btnBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_button_dark"
+            android:paddingStart="16dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="8dp"
+            android:text="Back"
+            android:textColor="@color/white"
+            android:textSize="14sp" />
+
+        <!--
+            Spacer view — takes up remaining space so the title appears centered.
+            layout_weight="1" means "take all leftover horizontal space."
+        -->
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- Screen title — visually centered between Back button and right edge -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="FILTERS"
+            android:textColor="@color/text_dark"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <!-- Another spacer to balance the layout and keep the title centered -->
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+    </LinearLayout>
+
+    <!-- ==================== SCROLLABLE CONTENT ==================== -->
+    <!--
+        ScrollView constrained between the top bar and the screen bottom.
+        Contains all filter sections (genres, years, results).
+    -->
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/topBar">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="24dp">
+
+            <!-- ==================== GENRES SECTION ==================== -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="8dp"
+                android:text="Genres"
+                android:textColor="@color/text_dark"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <!--
+                Genre buttons in a 2-column grid.
+                - Each button toggles between yellow (selected) and gray (unselected).
+                - layout_columnWeight="1" makes each button take 50% width.
+                - The toggle logic is handled in FilterActivity.java.
+            -->
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="20dp"
+                android:columnCount="2">
+
+                <TextView
+                    android:id="@+id/filterHorror"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/bg_chip_gray"
+                    android:gravity="center"
+                    android:text="Horror"
+                    android:textColor="@color/text_dark"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/filterRomance"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/bg_chip_gray"
+                    android:gravity="center"
+                    android:text="Romance"
+                    android:textColor="@color/text_dark"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/filterScifi"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/bg_chip_gray"
+                    android:gravity="center"
+                    android:text="Sci-Fi"
+                    android:textColor="@color/text_dark"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/filterAction"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/bg_chip_gray"
+                    android:gravity="center"
+                    android:text="Action"
+                    android:textColor="@color/text_dark"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/filterComedy"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/bg_chip_gray"
+                    android:gravity="center"
+                    android:text="Comedy"
+                    android:textColor="@color/text_dark"
+                    android:textSize="14sp" />
+            </GridLayout>
+
+            <!-- ==================== YEAR SECTION ==================== -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="24dp"
+                android:text="Year"
+                android:textColor="@color/text_dark"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <!--
+                Year range buttons.
+                - These are NOT in a grid — they're in a horizontal LinearLayout
+                  because there are only 3, and they fit in one row.
+                - Each button has equal weight so they share the width evenly.
+            -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="20dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/filterYear2000"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_chip_gray"
+                    android:gravity="center"
+                    android:text="2000-2010"
+                    android:textColor="@color/text_dark"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/filterYear2011"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_chip_gray"
+                    android:gravity="center"
+                    android:text="2011-2020"
+                    android:textColor="@color/text_dark"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/filterYear2021"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_chip_gray"
+                    android:gravity="center"
+                    android:text="2021-late"
+                    android:textColor="@color/text_dark"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- ==================== FILTER RESULTS ==================== -->
+            <!--
+                Section header — only visible after the user applies filters.
+            -->
+            <TextView
+                android:id="@+id/tvFilterResultsHeader"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="24dp"
+                android:text="Results"
+                android:textColor="@color/text_dark"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <!--
+                RecyclerView for filtered movie results.
+                Same 3-column grid as the search screen.
+                nestedScrollingEnabled="false" because it's inside a ScrollView.
+            -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvFilterResults"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="16dp"
+                android:nestedScrollingEnabled="false"
+                android:visibility="gone" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    item_favourite.xml — Layout for a single favourite movie card in the RecyclerView.
+
+    LEARNING NOTES:
+    - This layout is inflated by FavouritesAdapter for each favourite movie.
+    - CardView provides built-in rounded corners and elevation (shadow). This is easier
+      than creating a custom drawable with corners + shadow.
+    - cardCornerRadius="16dp" rounds all four corners of the card.
+    - cardElevation="4dp" adds a subtle shadow beneath the card for depth.
+    - The backdrop image uses scaleType="centerCrop" which scales the image to fill the
+      ImageView while maintaining aspect ratio, cropping any overflow. This ensures the
+      image always fills the 200dp height without stretching or letterboxing.
+    - The two buttons use layout_weight to share horizontal space evenly:
+      weight=1 means each button gets 50% of the available width.
+    - "Remove" button has the yellow background (primary action — destructive but important).
+    - "Watch Trailer" uses the outline style (secondary action).
+    - layout_marginBottom="16dp" on the root adds spacing between cards in the list.
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="16dp"
+    android:orientation="vertical">
+
+    <!-- ============================================================
+         MOVIE CARD — Rounded CardView containing the backdrop image.
+         The CardView handles rounded corners and elevation (shadow) for us,
+         which would otherwise require complex drawable + clipping code.
+    ============================================================ -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="4dp">
+
+        <!--
+            200dp height gives a cinematic widescreen feel for backdrop images.
+            centerCrop ensures the image fills the space without white bars.
+        -->
+        <ImageView
+            android:id="@+id/ivMovieBackdrop"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:contentDescription="Movie backdrop"
+            android:scaleType="centerCrop" />
+    </androidx.cardview.widget.CardView>
+
+    <!-- ============================================================
+         ACTION BUTTONS — "Remove" and "Watch Trailer" side by side.
+         Using layout_weight gives each button equal width regardless of
+         text length, which keeps the layout balanced.
+    ============================================================ -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal">
+
+        <!--
+            REMOVE BUTTON — Yellow background signals primary/destructive action.
+            layout_weight="1" makes it take up half the horizontal space.
+            layout_marginEnd="6dp" adds a small gap between the two buttons.
+        -->
+        <TextView
+            android:id="@+id/btnRemove"
+            android:layout_width="0dp"
+            android:layout_height="42dp"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_button_yellow"
+            android:gravity="center"
+            android:text="Remove"
+            android:textColor="@color/text_dark"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <!--
+            WATCH TRAILER BUTTON — Outline style for secondary action.
+            layout_marginStart="6dp" adds a small gap on the left side.
+        -->
+        <TextView
+            android:id="@+id/btnWatchTrailer"
+            android:layout_width="0dp"
+            android:layout_height="42dp"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_button_outline"
+            android:gravity="center"
+            android:text="Watch Trailer"
+            android:textColor="@color/text_dark"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Black triangle right -->
+    <item>
+        <rotate
+            android:fromDegrees="-15"
+            android:pivotX="100%"
+            android:pivotY="0%">
+            <shape android:shape="rectangle">
+                <solid android:color="@color/black_primary" />
+                <size android:width="300dp" android:height="200dp" />
+            </shape>
+        </rotate>
+    </item>
+    <!-- Yellow triangle left -->
+    <item android:right="100dp">
+        <rotate
+            android:fromDegrees="15"
+            android:pivotX="0%"
+            android:pivotY="0%">
+            <shape android:shape="rectangle">
+                <solid android:color="@color/yellow_primary" />
+                <size android:width="250dp" android:height="180dp" />
+            </shape>
+        </rotate>
+    </item>
+</layer-list>

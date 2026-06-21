@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    item_cast.xml — Layout for a single cast member item in the horizontal RecyclerView.
+
+    DESIGN NOTES:
+    - Each item is 80dp wide to keep the list compact and allow many actors to be visible.
+    - The profile image is 60x60dp with a circular shape (applied via Glide's circleCrop()).
+    - The actor's name appears below, centered, with a max of 1 line + ellipsis for long names.
+    - layout_margin="4dp" adds spacing between items in the RecyclerView.
+
+    WHY ImageView and not CircleImageView?
+    Some tutorials use a custom CircleImageView library, but Glide's built-in circleCrop()
+    transformation achieves the same thing without an extra dependency. We just need a
+    regular ImageView and apply the transform when loading.
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="80dp"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:layout_margin="4dp"
+    android:padding="4dp">
+
+    <!-- Actor's profile photo — circular shape is applied in code via Glide.
+         We use a placeholder background so the circle area is visible even
+         before the image loads. -->
+    <ImageView
+        android:id="@+id/ivCastPhoto"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:scaleType="centerCrop"
+        android:contentDescription="Actor photo"
+        android:background="@color/input_border"
+        tools:src="@android:drawable/ic_menu_myplaces" />
+
+    <!-- Actor name — ellipsize="end" adds "..." if the name is too long.
+         maxLines="1" prevents the name from wrapping to a second line,
+         which would mess up the uniform item height. -->
+    <TextView
+        android:id="@+id/tvCastName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:maxLines="1"
+        android:textColor="@color/text_dark"
+        android:textSize="11sp"
+        tools:text="Robert Downey Jr." />
+
+</LinearLayout>

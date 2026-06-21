@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    activity_cast_detail.xml — Layout for the Cast (Actor) Detail screen.
+
+    LEARNING NOTES:
+    - ScrollView wraps the entire content so users can scroll if the biography or
+      filmography is long. ScrollView can only have ONE direct child, so we use a
+      LinearLayout inside it to stack everything vertically.
+    - The circular actor photo is achieved in code using Glide's circleCrop() transform,
+      not in XML. The ImageView here just defines the size (120dp x 120dp).
+    - layout_gravity="center_horizontal" centers a view within its parent LinearLayout.
+      This is different from gravity="center" which centers the VIEW'S OWN CONTENT.
+    - We use a consistent padding of 20dp on the sides to match the app's spacing.
+    - The "Known for" section uses a LinearLayout (id: llKnownForList) that gets movie
+      titles added dynamically in Java code, rather than using a RecyclerView. This is
+      simpler for a short list (5 items) and avoids RecyclerView-inside-ScrollView issues.
+    - Info rows use a horizontal LinearLayout with two TextViews: one for the label
+      (left-aligned, weight=1) and one for the value (right-aligned).
+-->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:fillViewport="true">
+
+    <!--
+        fillViewport="true" makes the ScrollView stretch its child to fill the screen
+        even if the content is shorter than the screen. This prevents an awkward gap
+        at the bottom on large screens.
+    -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="32dp">
+
+        <!-- ============================================================
+             BACK BUTTON — Top-left, allows user to return to previous screen.
+             Uses bg_button_dark drawable for the dark rounded background.
+             paddingTop="40dp" accounts for the status bar on most devices.
+        ============================================================ -->
+        <TextView
+            android:id="@+id/btnBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="40dp"
+            android:background="@drawable/bg_button_dark"
+            android:paddingStart="20dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="8dp"
+            android:text="Back"
+            android:textColor="@color/white"
+            android:textSize="14sp" />
+
+        <!-- ============================================================
+             ACTOR PHOTO — Circular image centered on screen.
+             120dp is large enough to see the actor clearly but not so large
+             that it dominates the screen. The circular crop is applied in
+             Java code using Glide's circleCrop() RequestOption.
+        ============================================================ -->
+        <ImageView
+            android:id="@+id/ivActorPhoto"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="24dp"
+            android:contentDescription="Actor photo"
+            android:scaleType="centerCrop" />
+
+        <!-- ============================================================
+             ACTOR NAME — Large bold text centered below the photo.
+             sans-serif-medium is Android's built-in medium-weight font.
+        ============================================================ -->
+        <TextView
+            android:id="@+id/tvActorName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="@color/text_dark"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <!-- ============================================================
+             BIOGRAPHY — Multi-line text paragraph with comfortable padding.
+             The biography can be quite long, which is why we wrapped
+             everything in a ScrollView.
+        ============================================================ -->
+        <TextView
+            android:id="@+id/tvBiography"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="20dp"
+            android:lineSpacingExtra="4dp"
+            android:textColor="@color/text_subtitle"
+            android:textSize="14sp" />
+
+        <!-- ============================================================
+             INFO SECTION — Age and Nationality displayed in label:value rows.
+             Each row is a horizontal LinearLayout with the label on the left
+             and the value on the right.
+        ============================================================ -->
+
+        <!-- Divider line above info section for visual separation -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="20dp"
+            android:background="@color/divider" />
+
+        <!-- Age row: "Age" label on left, calculated value on right -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="20dp"
+            android:orientation="horizontal">
+
+            <!--
+                layout_weight="1" makes this TextView take up all remaining space,
+                pushing the value TextView to the right edge. This is a common
+                pattern for "label: value" rows in Android layouts.
+            -->
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Age"
+                android:textColor="@color/text_subtitle"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tvAge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Nationality row: "Nationality" label on left, value on right -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="20dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Nationality"
+                android:textColor="@color/text_subtitle"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tvNationality"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- ============================================================
+             KNOWN FOR SECTION — Lists the actor's top movies.
+             The header is a static bold title. The movie list (llKnownForList)
+             is populated dynamically in Java code with yellow bullet points.
+        ============================================================ -->
+
+        <!-- Divider line above "Known for" section -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="20dp"
+            android:background="@color/divider" />
+
+        <!-- Section header -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="16dp"
+            android:text="Known for"
+            android:textColor="@color/text_dark"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <!--
+            This empty LinearLayout will have movie title TextViews added
+            programmatically in CastDetailActivity.java. We use a LinearLayout
+            instead of RecyclerView because the list is short (max 5 items)
+            and a RecyclerView inside a ScrollView causes scrolling conflicts.
+        -->
+        <LinearLayout
+            android:id="@+id/llKnownForList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="20dp"
+            android:orientation="vertical" />
+
+    </LinearLayout>
+
+</ScrollView>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    bg_button_outline.xml — Outlined button with transparent fill and dark border.
+
+    LEARNING NOTES:
+    - <ripple> provides touch-feedback animation so the user sees a visual response
+      when they tap the button. Without it, tapping would feel "dead."
+    - The <stroke> element draws a border around the shape without filling it.
+      "width" controls how thick the border is, and "color" sets its color.
+    - <solid android:color="@android:color/transparent"> makes the button see-through,
+      so the page background shows through. This is the classic "outlined button" pattern
+      used for secondary actions (e.g., "Watch Trailer" vs. the primary "Remove" button).
+    - <corners android:radius="20dp"> rounds the button edges to match the app's design.
+    - This drawable is used alongside bg_button_yellow.xml to create a visual hierarchy:
+      yellow = primary action, outline = secondary action.
+-->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#334A4A4A">
+    <item>
+        <shape android:shape="rectangle">
+            <!-- Transparent fill so the background shows through -->
+            <solid android:color="@android:color/transparent" />
+            <!-- 1.5dp border creates a visible but not heavy outline -->
+            <stroke
+                android:width="1.5dp"
+                android:color="#4A4A4A" />
+            <!-- Rounded corners to match the app's button style -->
+            <corners android:radius="20dp" />
+        </shape>
+    </item>
+</ripple>

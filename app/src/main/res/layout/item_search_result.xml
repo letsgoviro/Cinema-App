@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    item_search_result.xml - Layout for a single movie in the search results grid.
+
+    LEARNING NOTES:
+    - This layout is used by SearchResultAdapter and inflated once per movie.
+    - CardView provides the rounded-corner card look with a subtle shadow (elevation).
+    - The ImageView fills the card top and shows the movie poster.
+    - The TextView below shows the movie title, limited to 2 lines with ellipsis(...)
+      if the title is too long ("ellipsize=end" + "maxLines=2").
+    - android:layout_margin="4dp" on the CardView creates gaps between grid items.
+    - This item is displayed in a 3-column GridLayoutManager, so Android divides
+      the parent width by 3 to determine each item's width.
+-->
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="4dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="2dp"
+    app:cardBackgroundColor="@color/white">
+
+    <!--
+        LinearLayout stacks the poster image on top and the title below.
+        orientation="vertical" means children are placed top-to-bottom.
+    -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!--
+            Movie poster image.
+            - scaleType="centerCrop" scales the image to fill the view, cropping
+              any overflow. This ensures no blank space even if the image aspect
+              ratio doesn't match.
+            - Fixed height of 180dp so all cards in the grid have uniform size.
+        -->
+        <ImageView
+            android:id="@+id/ivSearchPoster"
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:scaleType="centerCrop" />
+
+        <!--
+            Movie title text.
+            - maxLines="2" + ellipsize="end" prevents long titles from pushing
+              the card height way up — instead it shows "Very Long Title Na..."
+            - Small padding and textSize keep it compact in the grid.
+        -->
+        <TextView
+            android:id="@+id/tvSearchTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:padding="8dp"
+            android:textColor="@color/text_dark"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>

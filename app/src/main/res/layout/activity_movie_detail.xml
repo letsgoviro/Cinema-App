@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    activity_movie_detail.xml — Layout for the Movie Detail screen.
+
+    LAYOUT STRATEGY:
+    We use a ConstraintLayout as the root so the bottom navigation bar stays pinned
+    to the bottom of the screen while the ScrollView fills the remaining space above it.
+    Inside the ScrollView, a vertical LinearLayout stacks all the content sections
+    (backdrop, title, info rows, description, cast) from top to bottom.
+
+    WHY ScrollView + LinearLayout?
+    - ScrollView can only have ONE direct child, so we wrap everything in a LinearLayout.
+    - LinearLayout with orientation="vertical" is perfect for stacking sections.
+    - ConstraintLayout would also work inside the ScrollView, but LinearLayout is simpler
+      when content just flows top-to-bottom with no overlapping elements.
+
+    THE FAVOURITE FAB (Floating Action Button):
+    We place it OUTSIDE the ScrollView but inside the root ConstraintLayout so it
+    "floats" over the content. It's anchored to the bottom-right corner of the backdrop image
+    area using constraints and negative margins.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_light">
+
+    <!-- ============================================================
+         SCROLLABLE CONTENT AREA
+         Fills everything above the bottom nav bar.
+         ============================================================ -->
+    <ScrollView
+        android:id="@+id/scrollView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toTopOf="@id/bottomNav"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="24dp">
+
+            <!-- ==============================================
+                 SECTION 1: BACKDROP IMAGE + PLAY OVERLAY
+                 Full-width image showing a scene from the movie.
+                 The play icon sits centered on top of it.
+                 We use a FrameLayout to layer the play icon
+                 over the ImageView (FrameLayout stacks children).
+                 ============================================== -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="280dp">
+
+                <!-- Backdrop image — scaleType="centerCrop" ensures the image
+                     fills the entire area without distortion (it crops the edges) -->
+                <ImageView
+                    android:id="@+id/ivBackdrop"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:contentDescription="Movie backdrop image"
+                    tools:src="@android:drawable/ic_menu_gallery" />
+
+                <!-- Semi-transparent dark overlay to make the play icon more visible -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="#33000000" />
+
+                <!-- Play icon overlay — centered in the FrameLayout.
+                     layout_gravity="center" centers this within the FrameLayout parent.
+                     We use a circular white background behind the play icon. -->
+                <ImageView
+                    android:id="@+id/ivPlayIcon"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_circle_white"
+                    android:padding="14dp"
+                    android:src="@android:drawable/ic_media_play"
+                    android:tint="@color/black_primary"
+                    android:contentDescription="Play trailer" />
+            </FrameLayout>
+
+            <!-- ==============================================
+                 SECTION 2: "WATCH TRAILER" TEXT
+                 Yellow bold text that acts as a clickable link
+                 to open the trailer screen.
+                 ============================================== -->
+            <TextView
+                android:id="@+id/tvWatchTrailer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="12dp"
+                android:text="WATCH TRAILER"
+                android:textColor="@color/yellow_primary"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <!-- ==============================================
+                 SECTION 3: MOVIE TITLE
+                 Large bold text showing the movie name.
+                 ============================================== -->
+            <TextView
+                android:id="@+id/tvMovieTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="20dp"
+                android:textColor="@color/text_dark"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                tools:text="Avengers: Endgame" />
+
+            <!-- ==============================================
+                 SECTION 4: MOVIE INFO ROWS
+                 Each row shows a label + value (Rating, Genre, Release Date).
+                 We use a vertical LinearLayout containing horizontal LinearLayouts.
+                 ============================================== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="20dp"
+                android:orientation="vertical">
+
+                <!-- Rating row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Rating: "
+                        android:textColor="@color/text_subtitle"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/tvRating"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text_dark"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        tools:text="8.8" />
+                </LinearLayout>
+
+                <!-- Genre row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Genre: "
+                        android:textColor="@color/text_subtitle"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/tvGenre"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text_dark"
+                        android:textSize="14sp"
+                        tools:text="Action, Adventure, Sci-Fi" />
+                </LinearLayout>
+
+                <!-- Release Date row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Release Date: "
+                        android:textColor="@color/text_subtitle"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/tvReleaseDate"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text_dark"
+                        android:textSize="14sp"
+                        tools:text="12th July 2026" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ==============================================
+                 SECTION 5: DESCRIPTION
+                 A section header followed by the movie overview text.
+                 ============================================== -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="20dp"
+                android:text="Description"
+                android:textColor="@color/text_dark"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="20dp"
+                android:lineSpacingExtra="4dp"
+                android:textColor="@color/text_subtitle"
+                android:textSize="14sp"
+                tools:text="After the devastating events of Infinity War, the universe is in ruins..." />
+
+            <!-- ==============================================
+                 SECTION 6: CAST
+                 A horizontal RecyclerView showing circular actor photos.
+                 clipToPadding="false" allows items to scroll behind the padding
+                 area, creating a nicer visual effect at the edges.
+                 ============================================== -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="20dp"
+                android:text="Cast"
+                android:textColor="@color/text_dark"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvCast"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:clipToPadding="false"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ============================================================
+         FAVOURITE FLOATING BUTTON
+         Positioned at the right side, overlapping the bottom of the
+         backdrop image. We use a ConstraintLayout trick: constrain the
+         top to the top of the scrollView (so it's at the very top),
+         then use a large top margin (248dp = 280dp - 32dp) to place
+         it right at the bottom-right of the backdrop area.
+
+         WHY not inside the ScrollView?
+         If it were inside the ScrollView, it would scroll away with
+         the content. By keeping it in the root ConstraintLayout,
+         it stays fixed while the user scrolls — like a true FAB.
+         ============================================================ -->
+    <ImageView
+        android:id="@+id/btnFavourite"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="248dp"
+        android:layout_marginEnd="20dp"
+        android:background="@drawable/bg_circle_white"
+        android:elevation="6dp"
+        android:padding="12dp"
+        android:src="@android:drawable/btn_star_big_off"
+        android:tint="@color/yellow_primary"
+        android:contentDescription="Toggle favourite"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- ============================================================
+         BOTTOM NAVIGATION BAR
+         Identical pattern to HomeActivity — 4 equal-width TextViews
+         in a horizontal LinearLayout pinned to the bottom.
+         ============================================================ -->
+    <LinearLayout
+        android:id="@+id/bottomNav"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:background="@color/white"
+        android:elevation="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <TextView
+            android:id="@+id/navHome"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/home"
+            android:textColor="@color/text_subtitle"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/navSearch"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/search"
+            android:textColor="@color/text_subtitle"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/navFavourites"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/favorites"
+            android:textColor="@color/text_subtitle"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/navProfile"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/profile"
+            android:textColor="@color/text_subtitle"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

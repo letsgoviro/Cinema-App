@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    bg_button_dark.xml - Dark rounded button background, used for the "Back"
+    button on the Filter screen.
+
+    LEARNING NOTES:
+    - <ripple> wraps the shape to add a visual touch-feedback animation.
+      When the user taps, Android draws a temporary color overlay (the ripple).
+    - android:color on <ripple> sets the ripple animation color (slightly lighter
+      than the button itself so you can see the tap).
+    - Inside <item>, the <shape> defines the button's resting appearance.
+    - This pattern (ripple + shape) is the standard way to make custom buttons
+      that still feel responsive to touch — much better UX than a flat background.
+-->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#666666">
+    <item>
+        <shape android:shape="rectangle">
+            <!-- Dark gray fill for the button's resting state -->
+            <solid android:color="#4A4A4A" />
+            <!-- Rounded corners to match the app's design language -->
+            <corners android:radius="20dp" />
+        </shape>
+    </item>
+</ripple>

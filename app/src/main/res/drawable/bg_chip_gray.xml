@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    bg_chip_gray.xml - Gray rounded pill shape for chip/tag UI elements.
+
+    LEARNING NOTES:
+    - A <shape> drawable lets you define simple graphics (rectangles, ovals, etc.)
+      entirely in XML, without needing a PNG image file.
+    - <solid> sets the fill color of the shape.
+    - <corners> with a large radius creates the "pill" or "capsule" look.
+      When radius >= half the view height, you get fully rounded ends.
+    - <padding> adds internal space so text inside doesn't touch the edges.
+    - This drawable is used as android:background="@drawable/bg_chip_gray"
+      on TextViews that act as tags/chips (e.g., recent searches, genre labels).
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!-- Light gray fill color for the unselected/default chip state -->
+    <solid android:color="#E8E8E8" />
+
+    <!-- Large corner radius creates the rounded pill shape -->
+    <corners android:radius="20dp" />
+
+    <!-- Internal padding so chip text has breathing room -->
+    <padding
+        android:left="16dp"
+        android:top="8dp"
+        android:right="16dp"
+        android:bottom="8dp" />
+</shape>

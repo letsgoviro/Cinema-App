@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="80dp"
+    android:height="80dp"
+    android:viewportWidth="80"
+    android:viewportHeight="80">
+    <!-- Dark rounded square background -->
+    <path
+        android:fillColor="#1C1C1C"
+        android:pathData="M10,0h60c5.5,0 10,4.5 10,10v60c0,5.5 -4.5,10 -10,10h-60c-5.5,0 -10,-4.5 -10,-10v-60c0,-5.5 4.5,-10 10,-10z" />
+    <!-- Clapperboard top part -->
+    <path
+        android:fillColor="#FFC107"
+        android:pathData="M18,25 L62,18 L62,30 L18,30 Z" />
+    <!-- Clapperboard stripes -->
+    <path
+        android:fillColor="#1C1C1C"
+        android:pathData="M22,22 L28,21 L28,30 L22,30 Z" />
+    <path
+        android:fillColor="#1C1C1C"
+        android:pathData="M33,21 L39,20 L39,30 L33,30 Z" />
+    <path
+        android:fillColor="#1C1C1C"
+        android:pathData="M44,20 L50,19 L50,30 L44,30 Z" />
+    <path
+        android:fillColor="#1C1C1C"
+        android:pathData="M55,19 L61,18 L61,30 L55,30 Z" />
+    <!-- Screen/film body -->
+    <path
+        android:fillColor="#FFC107"
+        android:pathData="M18,30h44v25h-44z" />
+    <!-- Play button triangle -->
+    <path
+        android:fillColor="#1C1C1C"
+        android:pathData="M36,37 L48,42.5 L36,48 Z" />
+</vector>

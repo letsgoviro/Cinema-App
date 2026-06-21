@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    activity_trailer.xml — Layout for the Trailer screen.
+
+    DESIGN:
+    - Dark background to create a cinema-like feel for watching trailers.
+    - A "Back" button in the top-left with a dark rounded rectangle background.
+    - Movie title and "Trailer" subtitle text centered below the back button.
+    - A large thumbnail/backdrop image with a centered play icon overlay.
+    - Clicking the play icon or thumbnail opens the YouTube trailer in the browser.
+
+    LAYOUT CHOICE:
+    We use a simple vertical LinearLayout since all content stacks top-to-bottom
+    with no overlapping (except the play icon on the thumbnail, which uses FrameLayout).
+    No ScrollView is needed because there's very little content on this screen.
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/black_primary"
+    android:orientation="vertical">
+
+    <!-- ==============================================
+         TOP BAR: Back button
+         Uses the custom bg_button_dark.xml drawable we created.
+         paddingHorizontal/paddingVertical set inner spacing so the
+         text doesn't touch the edges of the rounded rectangle.
+         ============================================== -->
+    <TextView
+        android:id="@+id/btnBack"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="40dp"
+        android:background="@drawable/bg_button_dark"
+        android:paddingStart="20dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="8dp"
+        android:text="Back"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        android:clickable="true"
+        android:focusable="true" />
+
+    <!-- ==============================================
+         MOVIE TITLE + "Trailer" SUBTITLE
+         Displayed below the back button, centered horizontally.
+         ============================================== -->
+    <TextView
+        android:id="@+id/tvTrailerTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginEnd="20dp"
+        android:gravity="center"
+        android:textColor="@color/white"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        tools:text="Avengers: Endgame" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center"
+        android:text="Trailer"
+        android:textColor="@color/text_subtitle"
+        android:textSize="14sp" />
+
+    <!-- ==============================================
+         THUMBNAIL + PLAY ICON
+         FrameLayout layers the play icon on top of the movie image.
+         The image fills the FrameLayout, and the play icon is centered.
+         layout_margin adds spacing around the thumbnail area.
+         ============================================== -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="40dp">
+
+        <!-- Movie backdrop/thumbnail image -->
+        <ImageView
+            android:id="@+id/ivTrailerThumbnail"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:contentDescription="Movie trailer thumbnail"
+            tools:src="@android:drawable/ic_menu_gallery" />
+
+        <!-- Dark overlay for better contrast on the play button -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#44000000" />
+
+        <!-- Play button — large, centered, with a white circle background -->
+        <ImageView
+            android:id="@+id/ivPlayButton"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_circle_white"
+            android:padding="18dp"
+            android:src="@android:drawable/ic_media_play"
+            android:tint="@color/black_primary"
+            android:contentDescription="Play trailer on YouTube" />
+    </FrameLayout>
+
+</LinearLayout>

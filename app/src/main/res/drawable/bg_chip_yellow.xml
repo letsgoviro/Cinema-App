@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    bg_chip_yellow.xml - Yellow rounded pill shape for selected/active chip states.
+
+    LEARNING NOTES:
+    - This is almost identical to bg_chip_gray.xml but uses the app's primary
+      yellow color (#FFC107) instead of gray.
+    - In the app, we swap between bg_chip_gray and bg_chip_yellow to show
+      which genre/filter is currently selected. This is done programmatically:
+        view.setBackgroundResource(R.drawable.bg_chip_yellow);
+    - Using separate drawable files (rather than one StateListDrawable) gives us
+      more control in Java code — we can toggle them based on our own logic
+      rather than relying on Android's built-in pressed/focused states.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!-- App's primary yellow color — signals "selected" or "active" state -->
+    <solid android:color="#FFC107" />
+
+    <!-- Same corner radius as bg_chip_gray so the shape stays consistent -->
+    <corners android:radius="20dp" />
+
+    <!-- Same padding as bg_chip_gray so text doesn't jump when toggling -->
+    <padding
+        android:left="16dp"
+        android:top="8dp"
+        android:right="16dp"
+        android:bottom="8dp" />
+</shape>

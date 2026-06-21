@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    activity_profile.xml — Layout for the Profile screen.
+
+    LEARNING NOTES:
+    - ConstraintLayout is used as the root to pin the bottom nav to the bottom and
+      let the content fill the remaining space.
+    - The profile content is centered both horizontally and vertically within the
+      space above the bottom nav bar. We achieve this using a vertical chain:
+      layout_constraintVertical_chainStyle="packed" groups the views together and
+      centers them as a block. Without this, each view would spread out evenly.
+    - The cinema logo at the top acts as a visual anchor / brand element.
+    - User information (name, email, username) is displayed in a simple stacked layout
+      with progressively smaller/lighter text for visual hierarchy:
+      Name = large + bold (most important), Email = medium + gray, Username = small + gray.
+    - The LOG OUT button uses the yellow background for emphasis — logging out is
+      a significant action that should be easy to find.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+
+    <!-- ============================================================
+         CINEMA LOGO — Centered at top as a visual brand element.
+         layout_constraintVertical_chainStyle="packed" starts the chain
+         that groups all profile content together in the center.
+    ============================================================ -->
+    <ImageView
+        android:id="@+id/ivLogo"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:layout_marginTop="16dp"
+        android:contentDescription="Cinema logo"
+        android:src="@drawable/ic_cinema_logo"
+        app:layout_constraintBottom_toTopOf="@id/tvFullName"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed" />
+
+    <!-- ============================================================
+         USER NAME — First + Last name displayed large and bold.
+         This is the most prominent piece of user info on the screen.
+    ============================================================ -->
+    <TextView
+        android:id="@+id/tvFullName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:textColor="@color/text_dark"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@id/tvEmail"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/ivLogo" />
+
+    <!-- ============================================================
+         EMAIL — Displayed in gray below the name.
+         Smaller text + subtitle color creates visual hierarchy (the eye
+         naturally reads the big bold name first, then the details below).
+    ============================================================ -->
+    <TextView
+        android:id="@+id/tvEmail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textColor="@color/text_subtitle"
+        android:textSize="15sp"
+        app:layout_constraintBottom_toTopOf="@id/tvUsername"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvFullName" />
+
+    <!-- ============================================================
+         USERNAME — Displayed with @ prefix for clarity.
+    ============================================================ -->
+    <TextView
+        android:id="@+id/tvUsername"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textColor="@color/text_subtitle"
+        android:textSize="14sp"
+        app:layout_constraintBottom_toTopOf="@id/btnLogout"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvEmail" />
+
+    <!-- ============================================================
+         LOG OUT BUTTON — Yellow background, centered, with generous padding.
+         This button clears the user session and returns to the login screen.
+         match_parent width with margins gives it full-width appearance.
+    ============================================================ -->
+    <TextView
+        android:id="@+id/btnLogout"
+        android:layout_width="0dp"
+        android:layout_height="50dp"
+        android:layout_marginStart="40dp"
+        android:layout_marginTop="40dp"
+        android:layout_marginEnd="40dp"
+        android:background="@drawable/bg_button_yellow"
+        android:gravity="center"
+        android:text="LOG OUT"
+        android:textColor="@color/text_dark"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@id/bottomNav"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvUsername" />
+
+    <!-- ============================================================
+         BOTTOM NAVIGATION BAR — Consistent with all other screens.
+         PROFILE tab is bold + dark to indicate it's the active screen.
+    ============================================================ -->
+    <LinearLayout
+        android:id="@+id/bottomNav"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:background="@color/white"
+        android:elevation="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <TextView
+            android:id="@+id/navHome"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/home"
+            android:textColor="@color/text_subtitle"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/navSearch"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/search"
+            android:textColor="@color/text_subtitle"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/navFavourites"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/favorites"
+            android:textColor="@color/text_subtitle"
+            android:textSize="12sp" />
+
+        <!-- PROFILE tab — active on this screen -->
+        <TextView
+            android:id="@+id/navProfile"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/profile"
+            android:textColor="@color/text_dark"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

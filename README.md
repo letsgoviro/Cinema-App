@@ -1,12 +1,202 @@
-# Cinema app
+# 🎬 Cinema App
 
-Cinema App is an Android & IOS app for fetching information about the latest movies using TMDb API.
+A native **Java Android** mobile application for discovering movies, watching trailers, and exploring actors — powered by the [TMDb API](https://www.themoviedb.org/documentation/api).
 
-![71749664-f872d200-2e2a-11ea-8e85-7585e8399be4](https://user-images.githubusercontent.com/48721096/71975068-23db2f80-3224-11ea-92cf-c15d3b898371.png)
-![71749672-fb6dc280-2e2a-11ea-9bf8-4f8b11a7edb3](https://user-images.githubusercontent.com/48721096/71975069-250c5c80-3224-11ea-897f-ee1dfc0cc143.png)
-![71749680-ff014980-2e2a-11ea-9509-d486de325b54](https://user-images.githubusercontent.com/48721096/71975070-263d8980-3224-11ea-8be5-2e701fe8a835.png)
-![71749695-045e9400-2e2b-11ea-81a4-575253d69f8d](https://user-images.githubusercontent.com/48721096/71975073-276eb680-3224-11ea-8799-e3674788459a.png)
-![71749696-04f72a80-2e2b-11ea-850e-15d52bd24039](https://user-images.githubusercontent.com/48721096/71975076-29d11080-3224-11ea-8cbf-fef6f2d4fb9a.png)
-![71749701-088ab180-2e2b-11ea-8c05-c60bf243f48c](https://user-images.githubusercontent.com/48721096/71975081-2c336a80-3224-11ea-9197-47780fce3538.png)
-![71749703-0b85a200-2e2b-11ea-9337-e2e1c44884b7](https://user-images.githubusercontent.com/48721096/71975087-2d649780-3224-11ea-92bc-8d31f93dba11.png)
-![71749709-0fb1bf80-2e2b-11ea-8126-e64f19ef2f91](https://user-images.githubusercontent.com/48721096/71975091-2fc6f180-3224-11ea-95fd-5c2130c18ecf.png)
+Built as a **DIT Group Assignment (OD23COE)** for Mobile Application Development.
+
+---
+
+## 📱 Screenshots
+
+### Authentication Screens
+| Splash | Login | Sign Up | Forgot Password |
+|--------|-------|---------|-----------------|
+| ![Splash](docs/screenshots/splash.png) | ![Login](docs/screenshots/login.png) | ![Sign Up](docs/screenshots/signup.png) | ![Forgot Password](docs/screenshots/forgot.png) |
+
+### Main App Screens
+| Home | Search | Filters | Movie Detail |
+|------|--------|---------|--------------|
+| ![Home](docs/screenshots/home.png) | ![Search](docs/screenshots/search.png) | ![Filters](docs/screenshots/filter.png) | ![Detail](docs/screenshots/detail.png) |
+
+### Additional Screens
+| Favourites | Profile |
+|------------|---------|
+| ![Favourites](docs/screenshots/favourites.png) | ![Profile](docs/screenshots/profile.png) |
+
+---
+
+## 🎨 Figma Design
+
+The app UI was designed in Figma before implementation. The complete design file is included in this repository:
+
+📄 **[CINEMA APP FIGMA DESIGN.pdf](CINEMA%20APP%20FIGMA%20DESIGN.pdf)**
+
+The design includes all 10 screens: Splash, Login, Sign Up, Home, Search, Filters, Movie Detail, Trailer, Cast Detail, and Favourites.
+
+---
+
+## ✨ Features
+
+- **User Authentication** — Register, login, and logout with local SQLite database and SHA-256 password hashing
+- **Movie Discovery** — Browse Popular, Top Rated, and New Release movies
+- **Search** — Search movies by title with debounced input
+- **Filters** — Filter movies by genre (Action, Comedy, Sci-Fi, Romance, Horror) and year range
+- **Movie Details** — View full movie info including rating, genres, release date, description, and cast
+- **Watch Trailers** — Open official YouTube trailers directly from the app
+- **Cast Details** — View actor biography, age, nationality, and filmography
+- **Favourites** — Save and manage your favourite movies locally
+- **User Profile** — View account info and logout
+
+---
+
+## 🏗️ Tech Stack
+
+| Component | Technology |
+|-----------|------------|
+| Language | Java 17 |
+| Platform | Android (minSdk 24, targetSdk 34) |
+| Build System | Gradle 8.7 + AGP 8.5.0 |
+| API | [TMDb API v3](https://developers.themoviedb.org/3) |
+| Networking | [Retrofit 2.9](https://square.github.io/retrofit/) + Gson |
+| Image Loading | [Glide 4.16](https://bumptech.github.io/glide/) |
+| Database | SQLite (via SQLiteOpenHelper) |
+| UI | Material Design Components, RecyclerView, CardView, ConstraintLayout |
+
+---
+
+## 📁 Project Structure
+
+```
+app/src/main/
+├── java/com/example/cinemaapp/
+│   ├── activities/          # All screen Activities
+│   │   ├── SplashActivity.java
+│   │   ├── LoginActivity.java
+│   │   ├── SignUpActivity.java
+│   │   ├── ForgotPasswordActivity.java
+│   │   ├── HomeActivity.java
+│   │   ├── SearchActivity.java
+│   │   ├── FilterActivity.java
+│   │   ├── MovieDetailActivity.java
+│   │   ├── TrailerActivity.java
+│   │   ├── CastDetailActivity.java
+│   │   ├── FavouritesActivity.java
+│   │   └── ProfileActivity.java
+│   ├── adapters/            # RecyclerView adapters
+│   │   ├── PopularMovieAdapter.java
+│   │   ├── TopRatedMovieAdapter.java
+│   │   ├── NewReleaseMovieAdapter.java
+│   │   ├── SearchResultAdapter.java
+│   │   ├── CastAdapter.java
+│   │   └── FavouritesAdapter.java
+│   ├── models/              # Data model classes (POJO)
+│   │   ├── Movie.java
+│   │   ├── MovieDetail.java
+│   │   ├── MovieResponse.java
+│   │   ├── CastMember.java
+│   │   ├── CreditsResponse.java
+│   │   ├── PersonDetail.java
+│   │   ├── PersonCreditsResponse.java
+│   │   ├── VideoResult.java
+│   │   └── VideosResponse.java
+│   ├── api/                 # Retrofit API service
+│   │   └── TMDbApi.java
+│   └── db/                  # SQLite database helper
+│       └── UserDbHelper.java
+└── res/
+    ├── layout/              # XML layout files for each screen
+    ├── drawable/             # Shape drawables, vector icons
+    ├── values/               # Colors, strings, themes
+    └── mipmap-*/             # App launcher icons
+```
+
+---
+
+## 🚀 How to Run the Project
+
+### Prerequisites
+
+1. **Android Studio** (Ladybug or newer recommended)
+   - Download from: https://developer.android.com/studio
+2. **Java 17** (bundled with Android Studio)
+3. **Android SDK 34** (install via Android Studio SDK Manager)
+4. **An Android emulator or physical device** (minSdk 24 = Android 7.0+)
+
+### Step-by-Step Setup
+
+#### 1. Clone the Repository
+```bash
+git clone https://github.com/letsgoviro/Cinema-App.git
+cd Cinema-App
+```
+
+#### 2. Open in Android Studio
+- Open Android Studio
+- Click **"Open"** and select the `Cinema-App` folder
+- Wait for Gradle sync to complete (this downloads all dependencies)
+
+#### 3. Configure the Android SDK
+- If prompted, install **SDK Platform 34** via the SDK Manager
+- Go to **File → Project Structure → SDK Location** and verify the Android SDK path
+
+#### 4. Set Up an Emulator (if no physical device)
+- Go to **Tools → Device Manager → Create Device**
+- Select **Pixel 7 Pro** (or any phone)
+- Download and select **API 34** system image
+- Click **Finish** and **Start** the emulator
+
+#### 5. Run the App
+- Click the green **Run ▶** button in Android Studio
+- Or from the terminal:
+```bash
+./gradlew assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb shell am start -n com.example.cinemaapp/.activities.SplashActivity
+```
+
+#### 6. Create an Account & Explore
+1. The app opens on the **Splash screen** (2.5 second intro)
+2. You'll land on the **Login screen** — tap **"Sign Up"** to create an account
+3. Fill in your details and tap **"CREATE"**
+4. Log in with your new credentials
+5. Browse movies, search, filter, view details, watch trailers, and save favourites!
+
+---
+
+## 🔑 API Key
+
+This app uses the [TMDb API](https://www.themoviedb.org/documentation/api). The API key is included in the source code for educational purposes:
+
+```
+API Key: de6ee22513b9ec1722f4a5c34693f4bf
+```
+
+> **Note:** For production apps, API keys should be stored securely using `BuildConfig` fields or a `local.properties` file that's excluded from version control.
+
+---
+
+## 📖 Learning Notes
+
+All source code contains **detailed learning comments** explaining key Android and Java concepts:
+
+- **Activities & Intents** — How screens navigate between each other
+- **RecyclerView & Adapters** — Efficiently displaying scrollable lists
+- **Retrofit & Callbacks** — Making asynchronous API calls
+- **Glide** — Loading and caching images from URLs
+- **SQLite & SQLiteOpenHelper** — Local database for users and favourites
+- **SharedPreferences** — Storing simple key-value data (login state)
+- **SHA-256 Password Hashing** — Security best practices
+- **ViewHolder Pattern** — Optimizing list scrolling performance
+- **Listener/Callback Interfaces** — Decoupling components
+
+---
+
+## 👥 Group Members
+
+DIT Group Assignment — OD23COE
+
+---
+
+## 📄 License
+
+This project is for educational purposes as part of the DIT Mobile Application Development course.

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Cinema App</string>
+
+    <!-- Splash -->
+    <string name="discover_movies">Discover Movies</string>
+    <string name="watch_trailers">Watch Trailers</string>
+    <string name="explore_actors">Explore Actors</string>
+
+    <!-- Login -->
+    <string name="welcome_back">Welcome back!</string>
+    <string name="login_subtitle">Log in to existing  account</string>
+    <string name="username">Username</string>
+    <string name="password">Password</string>
+    <string name="log_in">LOG IN</string>
+    <string name="forgot_password">Forgot Password?</string>
+    <string name="no_account">Don\'t have an account? </string>
+    <string name="sign_up">Sign Up</string>
+
+    <!-- Sign Up -->
+    <string name="lets_get_started">Let\'s Get Started!</string>
+    <string name="signup_subtitle">Create an account to get all features</string>
+    <string name="first_name">First Name</string>
+    <string name="last_name">Last Name</string>
+    <string name="user_name">User Name</string>
+    <string name="email">Email</string>
+    <string name="confirm_password">Confirm Password</string>
+    <string name="create">CREATE</string>
+    <string name="already_have_account">Already have an account? </string>
+    <string name="login_here">Login here</string>
+
+    <!-- Forgot Password -->
+    <string name="reset_password">Reset Password</string>
+    <string name="reset_subtitle">Enter your email to receive a reset link</string>
+    <string name="send_reset">SEND RESET</string>
+    <string name="back_to_login">Back to Login</string>
+
+    <!-- Home -->
+    <string name="hello">Hello</string>
+    <string name="welcome_back_home">Welcome Back</string>
+    <string name="popular_movies">Popular Movies</string>
+    <string name="top_rated">Top Rated</string>
+    <string name="new_releases">New Releases</string>
+    <string name="see_all">See all</string>
+    <string name="home">HOME</string>
+    <string name="search">SEARCH</string>
+    <string name="favorites">FAVORITES</string>
+    <string name="profile">PROFILE</string>
+
+    <!-- Search -->
+    <string name="search_title">Search</string>
+    <string name="search_hint">Search Movies…</string>
+    <string name="recent_searches">Recent Searches</string>
+    <string name="browse_genres">Browse Genres</string>
+    <string name="filters">Filters</string>
+
+    <!-- Filters -->
+    <string name="filters_title">FILTERS</string>
+    <string name="genres">Genres</string>
+    <string name="year">Year</string>
+    <string name="back">Back</string>
+    <string name="apply_filters">APPLY FILTERS</string>
+
+    <!-- Movie Detail -->
+    <string name="watch_trailer">WATCH TRAILER</string>
+    <string name="rating_label">Rating:</string>
+    <string name="genre_label">Genre:</string>
+    <string name="release_date_label">Release Date:</string>
+    <string name="description_label">Description</string>
+    <string name="cast_label">Cast</string>
+
+    <!-- Trailer -->
+    <string name="trailer">Trailer</string>
+
+    <!-- Favourites -->
+    <string name="my_favourites">MY FAVOURITES</string>
+    <string name="remove">Remove</string>
+    <string name="no_favourites">No favourites yet. Start adding movies!</string>
+
+    <!-- Profile -->
+    <string name="log_out">LOG OUT</string>
+
+    <!-- Cast Detail -->
+    <string name="age_label">Age:</string>
+    <string name="nationality_label">Nationality:</string>
+    <string name="profession_label">Profession:</string>
+    <string name="known_for">Known for</string>
+</resources>

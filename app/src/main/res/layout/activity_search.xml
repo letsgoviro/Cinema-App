@@ -1,0 +1,399 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    activity_search.xml - Search screen layout.
+
+    LAYOUT ARCHITECTURE (learning notes):
+    ======================================
+    ConstraintLayout (root)
+      |~~ ScrollView (scrollable content area, sits ABOVE the bottom nav)
+      |     |~~ LinearLayout (vertical container for all sections)
+      |           |~~ Top bar: "Search" title + "Filters" button
+      |           |~~ Search bar: EditText with rounded background
+      |           |~~ "Recent Searches" section with chip tags
+      |           |~~ "Browse Genres" section with genre chips
+      |           |~~ RecyclerView for search results (3-column grid)
+      |~~ Bottom Navigation bar (fixed at the bottom)
+
+    KEY CONCEPTS:
+    - ConstraintLayout: The most flexible Android layout. It positions views
+      relative to each other and the parent using constraints (like anchors).
+      Here we constrain the ScrollView between top and bottomNav, and fix
+      bottomNav to the bottom of the screen.
+    - ScrollView can only have ONE direct child, so we wrap everything in a
+      LinearLayout with orientation="vertical".
+    - The RecyclerView inside ScrollView needs nestedScrollingEnabled="false"
+      to let ScrollView handle all scrolling (otherwise they fight each other).
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_light">
+
+    <!--
+        ScrollView sits between the top of the screen and the bottom nav bar.
+        Constraints:
+        - Top → parent top
+        - Bottom → top of bottomNav
+        - Start/End → parent edges
+        The "0dp" width/height means "match constraints" (fill available space).
+    -->
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavSearch"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!--
+            Single vertical LinearLayout — ScrollView's only allowed child.
+            All screen sections stack top-to-bottom inside here.
+        -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="16dp">
+
+            <!-- ==================== TOP BAR ==================== -->
+            <!--
+                Horizontal layout with "Search" title on the left and
+                "Filters" button on the right.
+                - layout_weight="1" on the title makes it take all remaining
+                  space after the button is measured, pushing the button right.
+            -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="20dp"
+                android:paddingTop="40dp"
+                android:paddingEnd="20dp"
+                android:paddingBottom="16dp">
+
+                <!-- Screen title -->
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Search"
+                    android:textColor="@color/text_dark"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
+                <!--
+                    "Filters" button — navigates to FilterActivity when tapped.
+                    Uses the yellow button background for visual emphasis.
+                    android:id is used in Java code to attach a click listener.
+                -->
+                <TextView
+                    android:id="@+id/btnFilters"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_button_yellow"
+                    android:paddingStart="20dp"
+                    android:paddingTop="10dp"
+                    android:paddingEnd="20dp"
+                    android:paddingBottom="10dp"
+                    android:text="Filters"
+                    android:textColor="@color/white"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- ==================== SEARCH BAR ==================== -->
+            <!--
+                FrameLayout wraps the EditText + magnifying glass icon so we
+                can overlay the icon on the left side of the text field.
+                - The EditText has paddingStart="48dp" to leave room for the icon.
+                - The ImageView is positioned at center_vertical|start inside
+                  the FrameLayout, sitting on top of the EditText visually.
+            -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp">
+
+                <!--
+                    The search input field.
+                    - bg_input_field provides the rounded rectangle background.
+                    - inputType="text" shows a regular keyboard.
+                    - imeOptions="actionSearch" changes the keyboard's Enter key
+                      to show a search icon, signaling the user can press it to search.
+                    - paddingStart="48dp" makes room for the magnifying glass icon.
+                -->
+                <EditText
+                    android:id="@+id/etSearch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_input_field"
+                    android:hint="Search movies..."
+                    android:imeOptions="actionSearch"
+                    android:inputType="text"
+                    android:paddingStart="48dp"
+                    android:textColor="@color/text_dark"
+                    android:textColorHint="@color/text_hint"
+                    android:textSize="14sp" />
+
+                <!--
+                    Magnifying glass icon overlaid on the search bar.
+                    - layout_gravity="center_vertical|start" positions it
+                      vertically centered and left-aligned within the FrameLayout.
+                    - layout_marginStart="16dp" pushes it in from the left edge.
+                    - We use Android's built-in search icon (@android:drawable/ic_menu_search).
+                -->
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="center_vertical|start"
+                    android:layout_marginStart="16dp"
+                    android:src="@android:drawable/ic_menu_search"
+                    android:tint="@color/text_hint" />
+            </FrameLayout>
+
+            <!-- ==================== RECENT SEARCHES SECTION ==================== -->
+            <!--
+                This entire section (header + chips) is wrapped in a LinearLayout
+                with an ID so we can show/hide it in Java code. When there are no
+                recent searches, we set this to View.GONE (invisible + takes no space).
+            -->
+            <LinearLayout
+                android:id="@+id/recentSearchesSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="20dp"
+                android:paddingTop="20dp"
+                android:paddingEnd="20dp">
+
+                <!-- Section header -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Recent Searches"
+                    android:textColor="@color/text_dark"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <!--
+                    Container for recent search chips (gray pill-shaped TextViews).
+                    We use a FlowLayout-like approach here:
+                    - This is a simple horizontal LinearLayout for up to ~4 chips.
+                    - In Java code, we dynamically add TextView children styled
+                      with bg_chip_gray background.
+                    - For a more advanced wrapping layout, you'd use Google's
+                      FlexboxLayout library, but LinearLayout works for a few chips.
+                -->
+                <LinearLayout
+                    android:id="@+id/recentChipsContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal" />
+            </LinearLayout>
+
+            <!-- ==================== BROWSE GENRES SECTION ==================== -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="24dp"
+                android:text="Browse Genres"
+                android:textColor="@color/text_dark"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <!--
+                Genre chips arranged in a 2-column grid.
+                We use a GridLayout (not GridLayoutManager — that's for RecyclerView).
+                GridLayout arranges children in rows and columns automatically.
+                - columnCount="2" means 2 chips per row.
+                - Each child chip gets equal width using layout_columnWeight="1".
+                - Chips are added here in XML for simplicity (hardcoded genres),
+                  but they could also be added dynamically in Java.
+            -->
+            <GridLayout
+                android:id="@+id/genreChipsContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="20dp"
+                android:columnCount="2">
+
+                <!-- Genre chip: Action (TMDb genre ID 28) -->
+                <TextView
+                    android:id="@+id/chipAction"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/bg_chip_gray"
+                    android:gravity="center"
+                    android:text="Action"
+                    android:textColor="@color/text_dark"
+                    android:textSize="14sp" />
+
+                <!-- Genre chip: Comedy (TMDb genre ID 35) -->
+                <TextView
+                    android:id="@+id/chipComedy"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/bg_chip_gray"
+                    android:gravity="center"
+                    android:text="Comedy"
+                    android:textColor="@color/text_dark"
+                    android:textSize="14sp" />
+
+                <!-- Genre chip: Sci-fi (TMDb genre ID 878) -->
+                <TextView
+                    android:id="@+id/chipScifi"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/bg_chip_gray"
+                    android:gravity="center"
+                    android:text="Sci-fi"
+                    android:textColor="@color/text_dark"
+                    android:textSize="14sp" />
+
+                <!-- Genre chip: Romance (TMDb genre ID 10749) -->
+                <TextView
+                    android:id="@+id/chipRomance"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/bg_chip_gray"
+                    android:gravity="center"
+                    android:text="Romance"
+                    android:textColor="@color/text_dark"
+                    android:textSize="14sp" />
+
+                <!-- Genre chip: Horror (TMDb genre ID 27) -->
+                <TextView
+                    android:id="@+id/chipHorror"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/bg_chip_gray"
+                    android:gravity="center"
+                    android:text="Horror"
+                    android:textColor="@color/text_dark"
+                    android:textSize="14sp" />
+            </GridLayout>
+
+            <!-- ==================== SEARCH RESULTS SECTION ==================== -->
+            <!--
+                Section header — only visible when there are search results.
+                Initially GONE (invisible and takes no space).
+            -->
+            <TextView
+                android:id="@+id/tvSearchResultsHeader"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="24dp"
+                android:text="Search Results"
+                android:textColor="@color/text_dark"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <!--
+                RecyclerView for the 3-column movie grid.
+                - nestedScrollingEnabled="false" is CRITICAL here because the
+                  RecyclerView is inside a ScrollView. Without this, the two
+                  scrollable views would conflict and create janky scrolling.
+                  Setting it to false lets the parent ScrollView handle all scrolling.
+                - The GridLayoutManager (3 columns) is set in Java code.
+                - Initially GONE — shown only when search results exist.
+            -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvSearchResults"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="16dp"
+                android:nestedScrollingEnabled="false"
+                android:visibility="gone" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ==================== BOTTOM NAVIGATION BAR ==================== -->
+    <!--
+        Fixed at the bottom of the screen using ConstraintLayout constraints.
+        - layout_constraintBottom_toBottomOf="parent" pins it to the bottom.
+        - elevation="8dp" creates a shadow above the bar for visual separation.
+        - Each tab is a TextView with equal weight (layout_weight="1") so they
+          share the width equally. The SEARCH tab is bold to show it's active.
+    -->
+    <LinearLayout
+        android:id="@+id/bottomNavSearch"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:background="@color/white"
+        android:elevation="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <!-- HOME tab — navigates to HomeActivity -->
+        <TextView
+            android:id="@+id/navHome"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/home"
+            android:textColor="@color/text_subtitle"
+            android:textSize="12sp" />
+
+        <!-- SEARCH tab — current screen, shown as bold/active -->
+        <TextView
+            android:id="@+id/navSearch"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/search"
+            android:textColor="@color/text_dark"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <!-- FAVORITES tab -->
+        <TextView
+            android:id="@+id/navFavorites"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/favorites"
+            android:textColor="@color/text_subtitle"
+            android:textSize="12sp" />
+
+        <!-- PROFILE tab -->
+        <TextView
+            android:id="@+id/navProfile"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/profile"
+            android:textColor="@color/text_subtitle"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

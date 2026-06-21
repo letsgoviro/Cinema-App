@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.CinemaApp">
+
+        <!-- Splash screen — entry point for the app -->
+        <activity
+            android:name=".activities.SplashActivity"
+            android:exported="true"
+            android:theme="@style/Theme.CinemaApp.Splash">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Auth screens -->
+        <activity android:name=".activities.LoginActivity"
+            android:exported="true"
+            android:theme="@style/Theme.CinemaApp.Auth" />
+        <activity android:name=".activities.SignUpActivity"
+            android:exported="true"
+            android:theme="@style/Theme.CinemaApp.Auth" />
+        <activity android:name=".activities.ForgotPasswordActivity"
+            android:exported="true"
+            android:theme="@style/Theme.CinemaApp.Auth" />
+
+        <!-- Main app screens -->
+        <activity android:name=".activities.HomeActivity"
+            android:exported="true"
+            android:theme="@style/Theme.CinemaApp" />
+        <activity android:name=".activities.SearchActivity"
+            android:exported="true"
+            android:theme="@style/Theme.CinemaApp" />
+        <activity android:name=".activities.FilterActivity"
+            android:exported="true"
+            android:theme="@style/Theme.CinemaApp" />
+        <activity android:name=".activities.MovieDetailActivity"
+            android:exported="true"
+            android:theme="@style/Theme.CinemaApp" />
+        <activity android:name=".activities.TrailerActivity"
+            android:exported="true"
+            android:theme="@style/Theme.CinemaApp" />
+        <activity android:name=".activities.CastDetailActivity"
+            android:exported="true"
+            android:theme="@style/Theme.CinemaApp" />
+        <activity android:name=".activities.FavouritesActivity"
+            android:exported="true"
+            android:theme="@style/Theme.CinemaApp" />
+        <activity android:name=".activities.ProfileActivity"
+            android:exported="true"
+            android:theme="@style/Theme.CinemaApp" />
+
+    </application>
+
+</manifest>
