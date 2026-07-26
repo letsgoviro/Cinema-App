@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.cinemaapp.R;
 import com.example.cinemaapp.adapters.SearchResultAdapter;
 import com.example.cinemaapp.api.TMDbApi;
+import com.example.cinemaapp.location.LocationRegionHelper;
 import com.example.cinemaapp.models.Movie;
 import com.example.cinemaapp.models.MovieResponse;
 
@@ -396,7 +397,8 @@ public class FilterActivity extends AppCompatActivity implements SearchResultAda
                 genreString.isEmpty() ? null : genreString,
                 yearGte,
                 yearLte,
-                "popularity.desc"  // Sort by popularity (most popular first)
+                "popularity.desc",  // Sort by popularity (most popular first)
+                LocationRegionHelper.getSavedRegion(this)  // GPS-detected region, or null
         ).enqueue(new Callback<MovieResponse>() {
             @Override
             public void onResponse(Call<MovieResponse> call, Response<MovieResponse> response) {

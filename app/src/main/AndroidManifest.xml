@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Used to detect the user's region so movie results can be personalised (see LocationRegionHelper) -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 
     <application
         android:allowBackup="true"
@@ -40,6 +43,9 @@
             android:exported="true"
             android:theme="@style/Theme.CinemaApp" />
         <activity android:name=".activities.FilterActivity"
+            android:exported="true"
+            android:theme="@style/Theme.CinemaApp" />
+        <activity android:name=".activities.SeeAllActivity"
             android:exported="true"
             android:theme="@style/Theme.CinemaApp" />
         <activity android:name=".activities.MovieDetailActivity"

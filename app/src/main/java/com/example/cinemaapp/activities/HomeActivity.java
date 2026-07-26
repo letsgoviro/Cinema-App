@@ -17,10 +17,13 @@ import com.example.cinemaapp.adapters.PopularMovieAdapter;
 import com.example.cinemaapp.adapters.TopRatedMovieAdapter;
 import com.example.cinemaapp.api.TMDbApi;
 import com.example.cinemaapp.db.UserDbHelper;
+import com.example.cinemaapp.location.LocationRegionHelper;
 import com.example.cinemaapp.models.Movie;
 import com.example.cinemaapp.models.MovieResponse;
 
 import java.util.List;
+
+import androidx.annotation.NonNull;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -50,16 +53,49 @@ public class HomeActivity extends AppCompatActivity {
     private TopRatedMovieAdapter topRatedAdapter;
     private NewReleaseMovieAdapter newReleaseAdapter;
     private TMDbApi.MovieService movieService;
+    private UserDbHelper dbHelper;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home);
 
+        dbHelper = new UserDbHelper(this);
+
         setupGreeting();
         setupRecyclerViews();
         setupBottomNav();
+        setupTopBarSearch();
+        setupSeeAllLinks();
+        setupRegionDetection();
         loadMovies();
+    }
+
+    /**
+     * Requests location permission (if not already granted) so movie results can be
+     * personalised to the user's region. If the region is detected while this screen is
+     * open, the movie lists are reloaded so the change takes effect immediately.
+     */
+    private void setupRegionDetection() {
+        if (LocationRegionHelper.hasLocationPermission(this)) {
+            LocationRegionHelper.detectRegion(this, (region, language) -> {
+                if (region != null) loadMovies();
+            });
+        } else {
+            LocationRegionHelper.requestLocationPermission(this);
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions,
+                                            @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == LocationRegionHelper.getPermissionRequestCode()
+                && LocationRegionHelper.hasLocationPermission(this)) {
+            LocationRegionHelper.detectRegion(this, (region, language) -> {
+                if (region != null) loadMovies();
+            });
+        }
     }
 
     /**
@@ -138,6 +174,30 @@ public class HomeActivity extends AppCompatActivity {
                 startActivity(new Intent(this, ProfileActivity.class)));
     }
 
+    /** Wires the magnifying-glass icon in the top bar to open SearchActivity. */
+    private void setupTopBarSearch() {
+        findViewById(R.id.btnHomeSearch).setOnClickListener(v ->
+                startActivity(new Intent(this, SearchActivity.class)));
+    }
+
+    /** Wires each section's "See All" link to open the full grid for that category. */
+    private void setupSeeAllLinks() {
+        findViewById(R.id.tvSeeAllPopular).setOnClickListener(v ->
+                openSeeAll("popular", getString(R.string.popular_movies)));
+        findViewById(R.id.tvSeeAllTopRated).setOnClickListener(v ->
+                openSeeAll("top_rated", getString(R.string.top_rated)));
+        findViewById(R.id.tvSeeAllNewReleases).setOnClickListener(v ->
+                openSeeAll("now_playing", getString(R.string.new_releases)));
+    }
+
+    /** Opens SeeAllActivity for the given TMDb category and display title. */
+    private void openSeeAll(String category, String title) {
+        Intent intent = new Intent(this, SeeAllActivity.class);
+        intent.putExtra("category", category);
+        intent.putExtra("title", title);
+        startActivity(intent);
+    }
+
     /**
      * Makes three parallel API calls to load movies for each section.
      * Each call uses .enqueue() which runs the HTTP request on a background thread.
@@ -147,8 +207,11 @@ public class HomeActivity extends AppCompatActivity {
      * - onFailure(): Called when the request fails entirely (no internet, timeout, etc.)
      */
     private void loadMovies() {
+        // GPS-detected region (e.g. "TZ"), or null if not yet known — Retrofit omits null @Query params
+        String region = LocationRegionHelper.getSavedRegion(this);
+
         // Load Popular Movies
-        movieService.getPopularMovies(TMDbApi.API_KEY).enqueue(new Callback<MovieResponse>() {
+        movieService.getPopularMovies(TMDbApi.API_KEY, region).enqueue(new Callback<MovieResponse>() {
             @Override
             public void onResponse(Call<MovieResponse> call, Response<MovieResponse> response) {
                 // response.isSuccessful() = true if HTTP status code is 200-299
@@ -157,47 +220,75 @@ public class HomeActivity extends AppCompatActivity {
                     // Limit to 10 movies for the carousel
                     if (movies.size() > 10) movies = movies.subList(0, 10);
                     popularAdapter.setMovies(movies);
+                    dbHelper.cacheMovies("popular", movies);
+                } else {
+                    showCachedMovies("popular", popularAdapter);
                 }
             }
 
             @Override
             public void onFailure(Call<MovieResponse> call, Throwable t) {
-                Toast.makeText(HomeActivity.this, "Failed to load popular movies", Toast.LENGTH_SHORT).show();
+                Toast.makeText(HomeActivity.this, "Offline — showing saved popular movies", Toast.LENGTH_SHORT).show();
+                showCachedMovies("popular", popularAdapter);
             }
         });
 
         // Load Top Rated Movies
-        movieService.getTopRatedMovies(TMDbApi.API_KEY).enqueue(new Callback<MovieResponse>() {
+        movieService.getTopRatedMovies(TMDbApi.API_KEY, region).enqueue(new Callback<MovieResponse>() {
             @Override
             public void onResponse(Call<MovieResponse> call, Response<MovieResponse> response) {
                 if (response.isSuccessful() && response.body() != null) {
                     List<Movie> movies = response.body().getResults();
                     if (movies.size() > 10) movies = movies.subList(0, 10);
                     topRatedAdapter.setMovies(movies);
+                    dbHelper.cacheMovies("top_rated", movies);
+                } else {
+                    showCachedMovies("top_rated", topRatedAdapter);
                 }
             }
 
             @Override
             public void onFailure(Call<MovieResponse> call, Throwable t) {
-                Toast.makeText(HomeActivity.this, "Failed to load top rated movies", Toast.LENGTH_SHORT).show();
+                Toast.makeText(HomeActivity.this, "Offline — showing saved top rated movies", Toast.LENGTH_SHORT).show();
+                showCachedMovies("top_rated", topRatedAdapter);
             }
         });
 
         // Load New Releases (Now Playing)
-        movieService.getNowPlayingMovies(TMDbApi.API_KEY).enqueue(new Callback<MovieResponse>() {
+        movieService.getNowPlayingMovies(TMDbApi.API_KEY, region).enqueue(new Callback<MovieResponse>() {
             @Override
             public void onResponse(Call<MovieResponse> call, Response<MovieResponse> response) {
                 if (response.isSuccessful() && response.body() != null) {
                     List<Movie> movies = response.body().getResults();
                     if (movies.size() > 9) movies = movies.subList(0, 9);
                     newReleaseAdapter.setMovies(movies);
+                    dbHelper.cacheMovies("now_playing", movies);
+                } else {
+                    showCachedMovies("now_playing", newReleaseAdapter);
                 }
             }
 
             @Override
             public void onFailure(Call<MovieResponse> call, Throwable t) {
-                Toast.makeText(HomeActivity.this, "Failed to load new releases", Toast.LENGTH_SHORT).show();
+                Toast.makeText(HomeActivity.this, "Offline — showing saved new releases", Toast.LENGTH_SHORT).show();
+                showCachedMovies("now_playing", newReleaseAdapter);
             }
         });
+    }
+
+    /** Falls back to the last cached list for a section when the live API call fails. */
+    private void showCachedMovies(String category, PopularMovieAdapter adapter) {
+        List<Movie> cached = dbHelper.getCachedMovies(category);
+        if (!cached.isEmpty()) adapter.setMovies(cached);
+    }
+
+    private void showCachedMovies(String category, TopRatedMovieAdapter adapter) {
+        List<Movie> cached = dbHelper.getCachedMovies(category);
+        if (!cached.isEmpty()) adapter.setMovies(cached);
+    }
+
+    private void showCachedMovies(String category, NewReleaseMovieAdapter adapter) {
+        List<Movie> cached = dbHelper.getCachedMovies(category);
+        if (!cached.isEmpty()) adapter.setMovies(cached);
     }
 }

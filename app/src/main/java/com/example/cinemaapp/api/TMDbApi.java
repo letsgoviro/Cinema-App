@@ -73,17 +73,27 @@ public class TMDbApi {
         @GET("trending/movie/day")
         Call<MovieResponse> getTrendingMovies(@Query("api_key") String apiKey);
 
-        /** GET /movie/popular — Most popular movies */
+        /**
+         * GET /movie/popular — Most popular movies.
+         * @param region Optional ISO 3166-1 country code (e.g. "TZ") detected via GPS,
+         *               used to bias results toward what's popular in that region. Pass null to omit.
+         */
         @GET("movie/popular")
-        Call<MovieResponse> getPopularMovies(@Query("api_key") String apiKey);
+        Call<MovieResponse> getPopularMovies(@Query("api_key") String apiKey, @Query("region") String region);
 
-        /** GET /movie/top_rated — Highest rated movies */
+        /**
+         * GET /movie/top_rated — Highest rated movies.
+         * @param region Optional ISO 3166-1 country code, pass null to omit.
+         */
         @GET("movie/top_rated")
-        Call<MovieResponse> getTopRatedMovies(@Query("api_key") String apiKey);
+        Call<MovieResponse> getTopRatedMovies(@Query("api_key") String apiKey, @Query("region") String region);
 
-        /** GET /movie/now_playing — Currently in theaters */
+        /**
+         * GET /movie/now_playing — Currently in theaters.
+         * @param region Optional ISO 3166-1 country code, pass null to omit.
+         */
         @GET("movie/now_playing")
-        Call<MovieResponse> getNowPlayingMovies(@Query("api_key") String apiKey);
+        Call<MovieResponse> getNowPlayingMovies(@Query("api_key") String apiKey, @Query("region") String region);
 
         // ==================== SEARCH ====================
 
@@ -107,7 +117,8 @@ public class TMDbApi {
                 @Query("with_genres") String genreId,
                 @Query("primary_release_date.gte") String yearGte,
                 @Query("primary_release_date.lte") String yearLte,
-                @Query("sort_by") String sortBy);
+                @Query("sort_by") String sortBy,
+                @Query("region") String region);
 
         // ==================== MOVIE DETAILS ====================
 

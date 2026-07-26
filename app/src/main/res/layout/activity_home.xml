@@ -66,6 +66,7 @@
 
                 <!-- Search button -->
                 <FrameLayout
+                    android:id="@+id/btnHomeSearch"
                     android:layout_width="42dp"
                     android:layout_height="42dp"
                     android:background="@drawable/bg_search_circle">
@@ -79,16 +80,34 @@
                 </FrameLayout>
             </LinearLayout>
 
-            <!-- Popular Movies section -->
-            <TextView
-                android:layout_width="wrap_content"
+            <!-- Popular Movies section header -->
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="16dp"
-                android:text="@string/popular_movies"
-                android:textColor="@color/text_dark"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+                android:layout_marginEnd="20dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/popular_movies"
+                    android:textColor="@color/text_dark"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvSeeAllPopular"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="4dp"
+                    android:text="@string/see_all"
+                    android:textColor="@color/see_all_pink"
+                    android:textSize="14sp" />
+            </LinearLayout>
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvPopularMovies"
@@ -108,16 +127,34 @@
                 android:layout_marginTop="12dp"
                 android:orientation="horizontal" />
 
-            <!-- Top Rated section -->
-            <TextView
-                android:layout_width="wrap_content"
+            <!-- Top Rated section header -->
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="24dp"
-                android:text="@string/top_rated"
-                android:textColor="@color/text_dark"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+                android:layout_marginEnd="20dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/top_rated"
+                    android:textColor="@color/text_dark"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvSeeAllTopRated"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="4dp"
+                    android:text="@string/see_all"
+                    android:textColor="@color/see_all_pink"
+                    android:textSize="14sp" />
+            </LinearLayout>
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvTopRatedMovies"
@@ -148,8 +185,10 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/tvSeeAllNewReleases"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:padding="4dp"
                     android:text="@string/see_all"
                     android:textColor="@color/see_all_pink"
                     android:textSize="14sp" />

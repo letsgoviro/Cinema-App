@@ -6,8 +6,16 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
+import com.example.cinemaapp.models.Movie;
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
+
+import java.lang.reflect.Type;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 /**
  * UserDbHelper manages the local SQLite database for user accounts and favourites.
@@ -24,7 +32,7 @@ public class UserDbHelper extends SQLiteOpenHelper {
 
     // Database configuration constants
     private static final String DATABASE_NAME = "cinema_users.db";  // File name on device
-    private static final int DATABASE_VERSION = 2;  // Increment this when you change the schema
+    private static final int DATABASE_VERSION = 3;  // Increment this when you change the schema
 
     // Users table column names as constants (avoids typos and makes refactoring easier)
     private static final String TABLE_USERS = "users";
@@ -42,6 +50,12 @@ public class UserDbHelper extends SQLiteOpenHelper {
     private static final String COL_MOVIE_TITLE = "movie_title";
     private static final String COL_POSTER_PATH = "poster_path";
     private static final String COL_USER_ID = "user_username";
+
+    // Movie cache table — lets the Home screen show a last-known list when offline
+    private static final String TABLE_MOVIE_CACHE = "movie_cache";
+    private static final String COL_CACHE_CATEGORY = "category";
+    private static final String COL_CACHE_JSON = "json";
+    private static final String COL_CACHE_TIME = "cached_at";
 
     /**
      * Constructor — called when creating a new instance.
@@ -76,6 +90,13 @@ public class UserDbHelper extends SQLiteOpenHelper {
                 COL_USER_ID + " TEXT NOT NULL, " +
                 "UNIQUE(" + COL_MOVIE_ID + ", " + COL_USER_ID + "))";
         db.execSQL(createFavouritesTable);
+
+        // Movie cache table — one row per Home screen section (popular/top_rated/now_playing)
+        String createMovieCacheTable = "CREATE TABLE " + TABLE_MOVIE_CACHE + " (" +
+                COL_CACHE_CATEGORY + " TEXT PRIMARY KEY, " +
+                COL_CACHE_JSON + " TEXT NOT NULL, " +
+                COL_CACHE_TIME + " INTEGER NOT NULL)";
+        db.execSQL(createMovieCacheTable);
     }
 
     /**
@@ -87,6 +108,7 @@ public class UserDbHelper extends SQLiteOpenHelper {
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_USERS);
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_FAVOURITES);
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_MOVIE_CACHE);
         onCreate(db);
     }
 
@@ -235,6 +257,41 @@ public class UserDbHelper extends SQLiteOpenHelper {
         return db.query(TABLE_FAVOURITES, null,
                 COL_USER_ID + "=?", new String[]{username},
                 null, null, COL_FAV_ID + " DESC");  // DESC = newest first
+    }
+
+    // ==================== MOVIE CACHE (offline support) ====================
+
+    /**
+     * Saves the given movie list under a category key ("popular", "top_rated", "now_playing")
+     * so it can be shown later if the API request fails (e.g. no internet connection).
+     * Overwrites any previous cache for that category.
+     */
+    public void cacheMovies(String category, List<Movie> movies) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put(COL_CACHE_CATEGORY, category);
+        values.put(COL_CACHE_JSON, new Gson().toJson(movies));
+        values.put(COL_CACHE_TIME, System.currentTimeMillis());
+        db.insertWithOnConflict(TABLE_MOVIE_CACHE, null, values, SQLiteDatabase.CONFLICT_REPLACE);
+    }
+
+    /**
+     * Returns the last cached movie list for a category, or an empty list if nothing
+     * has been cached yet.
+     */
+    public List<Movie> getCachedMovies(String category) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.query(TABLE_MOVIE_CACHE, new String[]{COL_CACHE_JSON},
+                COL_CACHE_CATEGORY + "=?", new String[]{category}, null, null, null);
+        List<Movie> movies = Collections.emptyList();
+        if (cursor.moveToFirst()) {
+            String json = cursor.getString(0);
+            Type listType = new TypeToken<ArrayList<Movie>>() {}.getType();
+            List<Movie> parsed = new Gson().fromJson(json, listType);
+            if (parsed != null) movies = parsed;
+        }
+        cursor.close();
+        return movies;
     }
 
     // ==================== SECURITY ====================

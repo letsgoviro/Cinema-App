@@ -200,3 +200,8 @@ DIT Group Assignment — OD23COE
 ## 📄 License
 
 This project is for educational purposes as part of the DIT Mobile Application Development course.
+
+LOGIN CREDTS
+username "john"
+email "john@123.com"
+psswrd "john@123"

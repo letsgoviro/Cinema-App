@@ -557,26 +557,33 @@ public class MovieDetailActivity extends AppCompatActivity {
             }
         });
 
-        // Search, Favourites, and Profile would navigate to their respective Activities
-        // For now, we show a Toast placeholder since those Activities may not exist yet
         findViewById(R.id.navSearch).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(MovieDetailActivity.this, "Search coming soon", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(MovieDetailActivity.this, SearchActivity.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                startActivity(intent);
+                finish();
             }
         });
 
         findViewById(R.id.navFavourites).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(MovieDetailActivity.this, "Favourites coming soon", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(MovieDetailActivity.this, FavouritesActivity.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                startActivity(intent);
+                finish();
             }
         });
 
         findViewById(R.id.navProfile).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(MovieDetailActivity.this, "Profile coming soon", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(MovieDetailActivity.this, ProfileActivity.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                startActivity(intent);
+                finish();
             }
         });
     }

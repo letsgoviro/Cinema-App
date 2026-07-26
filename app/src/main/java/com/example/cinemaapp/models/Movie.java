@@ -61,6 +61,8 @@ public class Movie {
      * We need to prepend the base URL to get a full image URL.
      * w500 = 500px wide image — good balance of quality and loading speed.
      */
+
+    /** Returns the full URL for the movie's poster image. */
     public String getFullPosterUrl() {
         return "https://image.tmdb.org/t/p/w500" + posterPath;
     }
